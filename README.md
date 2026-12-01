@@ -1,107 +1,307 @@
-# Banco API
+# 🏦 Banco API
 
-Sistema bancário com **partidas dobradas** (double-entry bookkeeping), feito com
-Node.js, TypeScript, Drizzle ORM e SQLite.
+### Sistema bancário desenvolvido com foco em engenharia de software, integridade financeira e arquitetura backend.
 
-## Como rodar no Windows
 
-1. Instale o [Node.js LTS](https://nodejs.org) (uma vez só).
-2. Extraia a pasta e dê dois cliques em **INICIAR.bat**.
 
-Ele instala as dependências, cria o banco (`banco.db`), carrega os dados de exemplo e **inicia a API**.
 
-Depois abra **http://localhost:3000/docs** (Swagger) para testar.
 
-- **VER-BANCO.bat**: abre o Drizzle Studio para ver as tabelas no navegador.
-- **RESETAR.bat**: apaga o banco e recomeça do zero.
 
-## Como rodar manualmente
+\
+
+
+---
+
+## 📌 Sobre o projeto
+
+O **Banco API** é uma aplicação backend que simula operações e processos fundamentais de um sistema bancário.
+
+Desenvolvido com Node.js, TypeScript, Fastify, Drizzle ORM e SQLite, o projeto aplica conceitos de engenharia de software voltados à integridade dos dados, segurança, organização arquitetural e confiabilidade das operações financeiras.
+
+A aplicação utiliza o conceito de **partidas dobradas (Double-Entry Bookkeeping)**, garantindo que cada operação financeira mantenha o equilíbrio entre débitos e créditos.
+
+### 🎯 Objetivo
+
+Construir uma API financeira que demonstre a aplicação prática de regras de negócio, arquitetura backend, persistência relacional, autenticação, transações atômicas e testes automatizados.
+
+---
+
+## ⚙️ Tecnologias utilizadas
+
+| Tecnologia     | Aplicação                       |
+| -------------- | ------------------------------- |
+| Node.js        | Ambiente de execução            |
+| TypeScript     | Tipagem estática                |
+| Fastify        | Framework backend               |
+| Drizzle ORM    | Gerenciamento do banco de dados |
+| SQLite         | Banco de dados relacional       |
+| Vitest         | Testes automatizados            |
+| JWT            | Autenticação                    |
+| Swagger        | Documentação e testes da API    |
+| GitHub Actions | Integração contínua             |
+
+---
+
+## 🚀 Funcionalidades
+
+### Gestão bancária
+
+- Cadastro de clientes.
+- Abertura de contas correntes.
+- Consulta de contas e saldos.
+- Consulta de extratos paginados.
+- Cadastro e gerenciamento de beneficiários.
+
+### Operações financeiras
+
+- Depósitos.
+- Saques.
+- Transferências entre contas.
+- Estorno administrativo de transações.
+
+### Segurança e integridade
+
+- Autenticação com JWT.
+- Controle de acesso administrativo.
+- Isolamento de dados entre clientes.
+- Idempotência nas operações financeiras.
+- Transações atômicas com rollback.
+- Controle otimista de concorrência.
+- Lançamentos financeiros imutáveis.
+
+---
+
+## 🧠 Engenharia financeira
+
+Um dos principais diferenciais do projeto é a implementação de regras inspiradas em sistemas financeiros reais.
+
+### Partidas dobradas
+
+Cada operação financeira gera lançamentos de débito e crédito, garantindo que a soma dos lançamentos seja igual a zero.
+
+### Atomicidade
+
+Transferências são executadas em uma única transação do banco de dados. Se alguma etapa falhar, toda a operação é revertida.
+
+### Idempotência
+
+As operações utilizam chaves de idempotência para impedir que uma mesma solicitação seja executada duas vezes.
+
+### Estornos
+
+Os estornos não apagam registros anteriores. O sistema cria novos lançamentos invertidos e preserva o histórico financeiro.
+
+### Concorrência
+
+O controle otimista utiliza uma coluna de versão nas contas para ajudar a evitar atualizações conflitantes.
+
+### Valores monetários
+
+Os valores são armazenados em centavos, utilizando números inteiros para evitar problemas de precisão com ponto flutuante.
+
+---
+
+## 🏗️ Arquitetura do projeto
+
+A aplicação utiliza uma organização baseada em MVC, com separação entre rotas, controllers, services, models e views.
+
+```text
+banco-api/
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+│
+├── docs/
+│   └── ARQUITETURA.md
+│
+├── drizzle/
+│   ├── meta/
+│   └── migrations
+│
+├── src/
+│   ├── config/
+│   ├── controllers/
+│   ├── db/
+│   ├── lib/
+│   ├── middlewares/
+│   ├── models/
+│   ├── routes/
+│   ├── services/
+│   ├── types/
+│   ├── views/
+│   ├── app.ts
+│   └── server.ts
+│
+├── tests/
+│
+├── package.json
+├── drizzle.config.ts
+├── tsconfig.json
+└── vitest.config.ts
+```
+
+Para conhecer os detalhes da arquitetura e o fluxo das requisições, consulte:
+
+[`docs/ARQUITETURA.md`](docs/ARQUITETURA.md).
+
+---
+
+## 💻 Como executar no Windows
+
+### Requisitos
+
+- Node.js LTS.
+- npm.
+
+### Inicialização rápida
+
+1. Baixe ou clone o repositório.
+2. Entre na pasta `banco-api`.
+3. Execute o arquivo `INICIAR.bat`.
+
+O script realiza a preparação do ambiente, cria o banco de dados, carrega os dados de demonstração e inicia a API.
+
+### Acessar a documentação
+
+Com a API em execução, acesse:
+
+[http://localhost:3000/docs](http://localhost:3000/docs)
+
+A interface Swagger permite visualizar e testar os endpoints.
+
+### Scripts disponíveis
+
+| Arquivo         | Função                    |
+| --------------- | ------------------------- |
+| `INICIAR.bat`   | Inicializa a aplicação    |
+| `TESTAR.bat`    | Executa os testes         |
+| `VER-BANCO.bat` | Abre o Drizzle Studio     |
+| `RESETAR.bat`   | Reinicia o banco de dados |
+
+---
+
+## 🧪 Testes automatizados
+
+O projeto utiliza **Vitest** para validar as regras de negócio e o comportamento da API.
+
+Para executar:
 
 ```bash
-npm install drizzle-orm better-sqlite3
-npm install -D drizzle-kit tsx typescript @types/node @types/better-sqlite3
-
-npm run db:generate   # gera a migration a partir do schema
-npm run db:migrate    # cria o banco (banco.db)
-npm run db:seed       # dados de exemplo + demonstração
+npm test
 ```
 
-Para rodar o seed de novo, apague o arquivo `banco.db` antes.
+Os testes contemplam:
 
-## Testes automatizados
+- Equilíbrio das partidas dobradas.
+- Atomicidade das transferências.
+- Rollback em caso de falha.
+- Idempotência das operações.
+- Estornos e preservação dos lançamentos.
+- Restrições de integridade do banco.
+- Simulação de 400 operações financeiras.
+- Autenticação e isolamento entre clientes.
+- Rotas administrativas e paginação.
 
-Dê dois cliques em **TESTAR.bat** (ou `npm test`). Usam Vitest e um banco SQLite **em memória**,
-sem tocar no `banco.db`. Cobrem:
+Os testes utilizam SQLite em memória, sem alterar o banco de dados principal.
 
-- Partidas dobradas: toda operação fecha em zero e o saldo bate com a soma dos lançamentos.
-- Atomicidade: falha no meio da transferência desfaz tudo (rollback).
-- Idempotência: a mesma chave nunca executa duas vezes (e não colide entre usuários).
-- Estorno: inverte lançamentos sem apagar nada, não duplica e recusa se o dinheiro já foi gasto.
-- Restrições do banco (CHECK) como segunda linha de defesa.
-- Simulação aleatória de 400 operações verificando as invariantes.
-- API: autenticação, isolamento entre clientes, beneficiários, rotas de administrador e paginação.
+---
 
-## Testando a API (Swagger)
+## 🔐 Demonstração da API
 
-1. Em `POST /auth/login`, use `joao@exemplo.com` / `senha123` (cliente do seed).
-2. Copie o `token`, clique em **Authorize** (cadeado) e cole.
-3. `GET /contas` mostra suas contas. Use o `id` nas demais rotas.
-4. As rotas `POST` de movimentação exigem o header **Idempotency-Key** (qualquer texto com 8+ caracteres).
-   Repita a mesma chave e veja `repetida: true` — nada é executado duas vezes.
-5. Para transferir, o destino é `agencia` + `numero`. Seed: Maria = agência `0001`, conta `000002-2`.
+Após iniciar a aplicação, utilize o Swagger:
 
-**Estorno (admin):** faça login com `admin@exemplo.com` / `admin12345` (criado pelo INICIAR.bat),
-autorize o token e use `POST /admin/transacoes/{id}/estorno` com um `Idempotency-Key`.
-O `transacaoId` aparece no extrato do cliente. Se o dinheiro já tiver sido gasto pelo destinatário,
-o estorno é recusado (`SALDO_INSUFICIENTE`).
+[http://localhost:3000/docs](http://localhost:3000/docs)
 
-Valores sempre em **centavos** (`50000` = R$ 500,00).
+### Cliente de demonstração
 
-| Método | Rota | Descrição |
-|---|---|---|
-| POST | /auth/registrar | Cadastra cliente e abre conta corrente |
-| POST | /auth/login | Devolve o token JWT |
-| GET | /contas | Contas do usuário logado |
-| GET | /contas/:id/saldo | Saldo |
-| GET | /contas/:id/extrato | Extrato paginado (`de`, `ate`, `pagina`, `limite`) |
-| POST | /contas/:id/depositos | Depósito (demonstração) |
-| POST | /contas/:id/saques | Saque |
-| POST | /contas/:id/transferencias | Transferência (por `beneficiarioId` ou agência + conta) |
-| GET | /beneficiarios | Lista beneficiários |
-| POST | /beneficiarios | Cadastra beneficiário (nome vem do titular da conta) |
-| DELETE | /beneficiarios/:id | Remove beneficiário |
-| GET | /admin/transacoes/:id | **Admin**: detalha transação e lançamentos |
-| POST | /admin/transacoes/:id/estorno | **Admin**: estorna transação (lançamentos invertidos) |
-
-## Decisões de projeto
-
-- Valores em **centavos** (inteiro), nunca float.
-- **Lançamentos imutáveis**: erros se corrigem com estorno.
-- Cada transação soma zero: débitos = créditos. Depósitos e saques usam a conta interna "Caixa".
-- Transferência atômica: transação + lançamentos + saldos em uma única transação do banco.
-- **Idempotência** via `chave_idempotencia` única.
-- **Concorrência otimista** via coluna `versao` nas contas.
-- Cartões guardam só os últimos 4 dígitos.
-- **Estorno** não apaga nada: cria uma transação nova com lançamentos invertidos e marca a original como `ESTORNADA`.
-- Beneficiário: o nome é copiado do titular da conta, nunca digitado pelo cliente.
-
-## Estrutura (MVC)
-
-```
-src/
-  routes/        rotas + validação (JSON Schema) + Swagger
-  middlewares/   autenticação JWT, exigir admin, tratamento de erros
-  controllers/   ponte HTTP: recebe, chama o serviço, responde
-  services/      regras de negócio (partidas dobradas, idempotência, estorno)
-  models/        tabelas (schema.ts) e tipos das entidades
-  views/         formato do JSON de resposta
-  db/            conexão, migrations, seed
-  config/        variáveis de ambiente
-  lib/           utilitários (CPF, senha, erros, dinheiro)
-  app.ts         monta o Fastify
-  server.ts      inicializa o servidor
-tests/           testes automatizados (Vitest)
-docs/            documentação (ARQUITETURA.md)
+```text
+E-mail: joao@exemplo.com
+Senha: senha123
 ```
 
-Detalhes e diagrama do fluxo de uma requisição em [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
+### Administrador de demonstração
+
+```text
+E-mail: admin@exemplo.com
+Senha: admin12345
+```
+
+As credenciais acima são exclusivas para demonstração em ambiente local.
+
+### Autenticação
+
+1. Execute `POST /auth/login`.
+2. Informe as credenciais.
+3. Copie o token JWT retornado.
+4. Clique em **Authorize** no Swagger.
+5. Informe o token para acessar as rotas protegidas.
+
+---
+
+## 📡 Principais endpoints
+
+| Método | Endpoint                        | Descrição                               |
+| ------ | ------------------------------- | --------------------------------------- |
+| POST   | `/auth/registrar`               | Cadastro de cliente e abertura de conta |
+| POST   | `/auth/login`                   | Autenticação                            |
+| GET    | `/contas`                       | Lista contas do cliente                 |
+| GET    | `/contas/:id/saldo`             | Consulta saldo                          |
+| GET    | `/contas/:id/extrato`           | Consulta extrato                        |
+| POST   | `/contas/:id/depositos`         | Realiza depósito                        |
+| POST   | `/contas/:id/saques`            | Realiza saque                           |
+| POST   | `/contas/:id/transferencias`    | Realiza transferência                   |
+| GET    | `/beneficiarios`                | Lista beneficiários                     |
+| POST   | `/beneficiarios`                | Cadastra beneficiário                   |
+| DELETE | `/beneficiarios/:id`            | Remove beneficiário                     |
+| GET    | `/admin/transacoes/:id`         | Consulta transação administrativa       |
+| POST   | `/admin/transacoes/:id/estorno` | Realiza estorno administrativo          |
+
+As operações de movimentação exigem o cabeçalho `Idempotency-Key`, com pelo menos oito caracteres.
+
+---
+
+## 🔍 Decisões técnicas
+
+Algumas decisões adotadas durante o desenvolvimento:
+
+- Valores monetários representados em centavos.
+- Lançamentos financeiros imutáveis.
+- Transferências realizadas atomicamente.
+- Idempotência com chave única.
+- Controle otimista de concorrência.
+- Restrições de integridade diretamente no banco.
+- Separação entre regras de negócio e camada HTTP.
+- Testes automatizados para validar invariantes financeiras.
+
+---
+
+## 🔄 Integração contínua
+
+O projeto utiliza GitHub Actions para automatizar a validação do código.
+
+A cada atualização do repositório, o workflow executa:
+
+1. Checkout do código.
+2. Configuração do Node.js.
+3. Instalação das dependências.
+4. Geração do banco de dados.
+5. Execução dos testes automatizados.
+
+**Status da integração contínua:**
+
+
+
+---
+
+## 👨‍💻 Desenvolvedor
+
+**Ronaldo Menezes**
+
+Desenvolvedor com foco em backend, construção de sistemas, APIs, arquitetura de software e soluções tecnológicas.
+
+GitHub: [@rmenezes-dev-uii](https://github.com/rmenezes-dev-uii)
+
+---
+
+<p align="center">Desenvolvido com dedicação e foco em engenharia de software.</p>
